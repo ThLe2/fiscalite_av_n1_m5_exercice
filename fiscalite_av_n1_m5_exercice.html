@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exercice d'entraînement — module 5</title>
+<style>
+
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+.champ{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:11px 0;
+ padding:11px 13px;background:#FCF9FB;border:1px solid var(--filet);border-radius:9px}
+.champ .lb{flex:1 1 340px;font-size:15px}
+.champ .pts{font-size:12px;color:var(--gris-moyen);white-space:nowrap}
+input.num,select.ch{font-family:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--gris);min-width:210px}
+input.num{min-width:150px;text-align:right;font-variant-numeric:tabular-nums}
+input.num:focus,select.ch:focus{outline:none;border-color:var(--prune)}
+input.num:disabled,select.ch:disabled{background:#F1EBEF;color:var(--gris-moyen);cursor:not-allowed}
+.champ.just{border-color:#BFE0CC;background:#F3FAF5}
+.champ.faux{border-color:#EFC9C9;background:#FDF5F5}
+.verdict{font-weight:800;font-size:13px;white-space:nowrap}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--ko)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;
+ padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn:disabled{background:#C9B7C3;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--filet)}
+.btn.sec:hover{background:var(--prune-clair)}
+.barre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.fige{display:inline-block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;
+ color:var(--prune-fonce);background:var(--prune-clair);padding:6px 11px;border-radius:20px}
+.corr{display:none;margin-top:16px}.corr.on{display:block}
+.score{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;
+ background:var(--prune-fonce);color:#fff;border-radius:10px;padding:18px 22px;margin:18px 0}
+.score .gros{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#fff}
+.score .lib{font-size:14px;color:#EAD3E3}
+.opt{display:block;background:#fff;border:1.5px solid var(--filet);border-radius:9px;
+ padding:11px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-right:10px}
+.opt.sel{border-color:var(--prune);background:var(--prune-clair)}
+.opt.bonne{border-color:var(--ok);background:#F3FAF5}
+.opt.mauvaise{border-color:var(--ko);background:#FDF5F5}
+.opt.verrou{cursor:not-allowed}
+.qbloc{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:18px 20px;margin:16px 0}
+.qnum{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.qth{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;
+ color:var(--prune-fonce);background:var(--prune-clair);padding:4px 9px;border-radius:20px;margin-left:8px}
+.qen{font-size:16.5px;font-weight:700;color:var(--vert);margin:8px 0 4px}
+.multi{font-size:12.5px;color:var(--gris-moyen);font-style:italic;margin-bottom:6px}
+.prog{height:8px;background:var(--filet);border-radius:20px;overflow:hidden;margin:14px 0 4px}
+.prog i{display:block;height:100%;background:var(--prune);width:0;transition:width .25s}
+.sticky{position:sticky;bottom:0;background:var(--creme);padding:12px 0;border-top:1px solid var(--filet)}
+.redac{width:100%;font-family:inherit;font-size:15px;line-height:1.6;padding:12px 14px;
+ border:1.5px solid var(--filet);border-radius:9px;background:#fff;color:var(--gris);resize:vertical}
+.redac:focus{outline:none;border-color:var(--prune)}
+.redac:disabled{background:#F1EBEF;color:var(--gris-moyen)}
+.cpt{font-size:12.5px;color:var(--gris-moyen);margin-top:5px}
+.sticky{position:sticky;bottom:0}
+#voile{position:fixed;inset:0;background:rgba(94,19,73,.93);z-index:99;
+ display:flex;align-items:center;justify-content:center;padding:20px}
+#voile .ident{background:var(--creme);border-radius:14px;padding:26px 28px;max-width:520px;width:100%}
+#voile .champ{background:#fff}
+@media print{.btn,.sticky,#voile{display:none}}
+
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Fiscalité de l'assurance vie · Niveau 1 <span>/</span> Module 5</div><h1>Un client, 30 000 € à placer</h1><p class="sous">Exercice d'entraînement — 3 ateliers, 18 points, correction immédiate</p>
+</div></header>
+<div class="wrap">
+
+<div class="carte">
+<div class="enc"><span class="t">CE QUE VOUS ALLEZ FAIRE</span>Un seul client, trois temps : le diagnostic de ce qu'il détient, la répartition de son capital, puis la réponse à son objection. Travail individuel. <b>Une fois un atelier validé, vos réponses sont figées</b> et la correction s'affiche. Vous pouvez recommencer l'exercice entier à tout moment. Aucun résultat n'est transmis : c'est un entraînement.</div>
+<div class="enc ci"><span class="t">CE QUE VOUS POUVEZ GARDER SOUS LES YEUX</span>La fiche mémo du module et le simulateur. Le but n'est pas de retenir des taux par cœur, mais de poser le calcul dans le bon ordre. Clients et montants fictifs.</div>
+</div>
+
+<div id="ateliers"></div>
+<div id="final"></div>
+
+<div class="barre sticky">
+ <button class="btn sec" id="rejouer">↻ Recommencer l'exercice</button>
+ <span style="font-size:13px;color:var(--gris-moyen)">Le rejeu efface toutes les réponses et les corrections.</span>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+<script>
+const EX = [
+ {
+  "titre": "Atelier 1 — Le diagnostic des livrets",
+  "sub": "Avant de proposer quoi que ce soit, on regarde ce que le client a déjà et ce à quoi il a droit",
+  "situation": "Karim, 38 ans, cadre bancaire, marié à Léa, deux enfants de 8 et 11 ans. Tranche marginale à 30 %, revenu fiscal de référence du foyer 78 000 €. Il vient d'hériter de <b>30 000 €</b> et veut les placer. Il détient déjà un Livret A de 18 000 € et un LDDS de 9 000 €, et aucune assurance vie. Son horizon est de huit à douze ans.",
+  "donnees": [
+   [
+    "Capital à placer",
+    "30 000 €"
+   ],
+   [
+    "Livret A détenu",
+    "18 000 €"
+   ],
+   [
+    "LDDS détenu",
+    "9 000 €"
+   ],
+   [
+    "RFR du foyer",
+    "78 000 €"
+   ]
+  ],
+  "champs": [
+   {
+    "id": "a1",
+    "t": "sel",
+    "lb": "Karim est-il éligible au LEP ?",
+    "pts": 1,
+    "rep": 2,
+    "options": [
+     "Oui, tout contribuable peut ouvrir un LEP",
+     "Oui, puisqu'il n'en détient pas encore",
+     "Non : le revenu fiscal de référence du foyer dépasse très largement le plafond d'éligibilité",
+     "Non, le LEP est réservé aux personnes seules"
+    ]
+   },
+   {
+    "id": "a2",
+    "t": "num",
+    "lb": "Marge restante sur son Livret A, en euros",
+    "u": "€",
+    "rep": 4950,
+    "tol": 1,
+    "pts": 2
+   },
+   {
+    "id": "a3",
+    "t": "num",
+    "lb": "Marge restante sur son LDDS, en euros",
+    "u": "€",
+    "rep": 3000,
+    "tol": 1,
+    "pts": 2
+   }
+  ],
+  "corr": "\n <table><thead><tr><th>Produit</th><th>Plafond</th><th>Détenu</th><th>Marge</th></tr></thead><tbody>\n <tr><td>Livret A</td><td class=\"n\">22 950 €</td><td class=\"n\">18 000 €</td><td class=\"n\">4 950 €</td></tr>\n <tr><td>LDDS</td><td class=\"n\">12 000 €</td><td class=\"n\">9 000 €</td><td class=\"n\">3 000 €</td></tr>\n <tr class=\"tot\"><td>LEP</td><td class=\"n\">10 000 €</td><td colspan=\"2\">Non éligible — RFR trop élevé</td></tr>\n </tbody></table>\n <div class=\"enc\"><span class=\"t\">LE RÉFLEXE À GRAVER</span>Vérifier l'éligibilité au LEP <b>AVANT TOUT AUTRE CONSEIL</b>. C'est gratuit pour le conseiller, et c'est le meilleur rendement sans risque du marché. Karim n'y a pas droit, mais la question se pose pour une large part de la clientèle — et beaucoup d'éligibles ne l'ont jamais ouvert.</div>\n <div class=\"enc ci\"><span class=\"t\">CE QUE LE DIAGNOSTIC ÉVITE</span>Proposer une assurance vie pour la totalité des 30 000 € alors que 7 950 € peuvent encore aller sur des livrets défiscalisés, totalement disponibles. L'ordre compte : on remplit d'abord ce qui est net d'impôt et liquide.</div>"
+ },
+ {
+  "titre": "Atelier 2 — La répartition",
+  "sub": "Trois étages, trois horizons",
+  "situation": "Vous avez identifié 7 950 € de marge sur les livrets. Reste à traiter le solde, en tenant compte d'un horizon de huit à douze ans et de deux enfants.",
+  "donnees": [
+   [
+    "À placer",
+    "30 000 €"
+   ],
+   [
+    "Vers les livrets",
+    "7 950 €"
+   ],
+   [
+    "Horizon",
+    "8 à 12 ans"
+   ],
+   [
+    "Enfants",
+    "2"
+   ]
+  ],
+  "champs": [
+   {
+    "id": "b1",
+    "t": "num",
+    "lb": "Montant restant à orienter vers l'assurance vie",
+    "u": "€",
+    "rep": 22050,
+    "tol": 1,
+    "pts": 2
+   },
+   {
+    "id": "b2",
+    "t": "sel",
+    "lb": "L'argument principal pour ouvrir le contrat maintenant",
+    "pts": 2,
+    "rep": 1,
+    "options": [
+     "Le rendement du fonds en euros est plus élevé cette année",
+     "La prise de date : le compteur des huit ans démarre à l'ouverture, pas au versement",
+     "Les frais d'entrée sont moins élevés en début d'année",
+     "L'assurance vie est plus disponible qu'un livret"
+    ]
+   },
+   {
+    "id": "b3",
+    "t": "sel",
+    "lb": "La répartition des supports, compte tenu de l'horizon",
+    "pts": 1,
+    "rep": 0,
+    "options": [
+     "Majoritairement fonds en euros, avec une part d'unités de compte pour dynamiser",
+     "Cent pour cent unités de compte, l'horizon étant long",
+     "Cent pour cent fonds en euros, toute prise de risque étant à proscrire",
+     "Le choix des supports est sans effet sur la fiscalité, donc indifférent"
+    ]
+   },
+   {
+    "id": "b4",
+    "t": "sel",
+    "lb": "Les bénéficiaires à désigner",
+    "pts": 2,
+    "rep": 3,
+    "options": [
+     "Léa seule, pour la protéger",
+     "La succession, pour que le partage soit équitable",
+     "Les deux enfants, mais l'avantage ne joue qu'après 70 ans",
+     "Les deux enfants : à 38 ans, chacun ouvre un abattement de 152 500 € au titre du 990 I"
+    ]
+   }
+  ],
+  "corr": "\n <table><thead><tr><th>Étage</th><th>Montant</th><th>Ce qu'il couvre</th></tr></thead><tbody>\n <tr><td>1 · Compléter le Livret A</td><td class=\"n\">4 950 €</td><td>Épargne de précaution, disponible et nette d'impôt</td></tr>\n <tr><td>2 · Compléter le LDDS</td><td class=\"n\">3 000 €</td><td>Même logique, même fiscalité</td></tr>\n <tr class=\"tot\"><td>3 · Ouvrir une assurance vie</td><td class=\"n\">22 050 €</td><td>Moyen-long terme, prise de date, transmission</td></tr>\n </tbody></table>\n <div class=\"enc\"><span class=\"t\">POURQUOI OUVRIR MAINTENANT PLUTÔT QUE PLUS TARD</span>Le compteur des huit ans court à partir de l'<b>OUVERTURE DU CONTRAT</b>, pas de chaque versement. Un contrat ouvert aujourd'hui, même faiblement doté, aura huit ans d'ancienneté dans huit ans, quel que soit le rythme des versements ultérieurs. C'est l'argument le plus solide du module, et le moins bien connu des clients.</div>\n <div class=\"enc ci\"><span class=\"t\">LA CLAUSE BÉNÉFICIAIRE, DÈS L'OUVERTURE</span>Karim a 38 ans : tous ses versements relèveront du 990 I. Désigner ses deux enfants ouvre <b>305 000 € D'ABATTEMENT</b> à terme. Désigner Léa seule n'aurait rien coûté — elle est exonérée — mais aurait laissé cet avantage inutilisé. C'est l'arbitrage vu au module 4, appliqué ici à un client jeune.</div>\n <div class=\"enc al\"><span class=\"t\">UNE DÉCISION, TROIS HORIZONS</span>Le découpage en trois étages n'est pas une répartition financière savante : c'est la traduction de trois besoins différents. Précaution disponible, moyen terme fiscalement favorisé, transmission préparée. Un client comprend cela mieux qu'un pourcentage.</div>"
+ },
+ {
+  "titre": "Atelier 3 — Répondre aux objections",
+  "sub": "« Pourquoi une AV à 2,5 % alors que ce super livret me propose 4 % ? »",
+  "situation": "Karim a vu passer une offre de super livret : <b>4 % BRUT PENDANT TROIS MOIS</b>, puis 0,8 % brut. Le fonds en euros de l'assurance vie sert 2,5 % net. Il vous demande pourquoi ne pas prendre le super livret.",
+  "donnees": [
+   [
+    "Super livret",
+    "4 % brut, 3 mois"
+   ],
+   [
+    "Puis",
+    "0,8 % brut"
+   ],
+   [
+    "Fonds en euros",
+    "2,5 % net"
+   ],
+   [
+    "Fiscalité du livret",
+    "PFU 31,4 %"
+   ]
+  ],
+  "champs": [
+   {
+    "id": "c1",
+    "t": "num",
+    "lb": "Taux net équivalent du 4 % brut, après PFU, en pourcentage (ex. 2,4)",
+    "u": "%",
+    "rep": 2.74,
+    "tol": 0.05,
+    "pts": 2
+   },
+   {
+    "id": "c2",
+    "t": "sel",
+    "lb": "Les deux éléments à rétablir avant toute comparaison",
+    "pts": 2,
+    "rep": 2,
+    "options": [
+     "Le montant placé et la date de valeur",
+     "Le niveau de risque et la garantie des dépôts",
+     "Le taux net après impôt, et la durée réelle sur laquelle le taux s'applique",
+     "Les frais de dossier et le coût de tenue de compte"
+    ]
+   },
+   {
+    "id": "c3",
+    "t": "sel",
+    "lb": "L'argument de transmission à opposer au livret",
+    "pts": 2,
+    "rep": 0,
+    "options": [
+     "Le capital d'une assurance vie revient au bénéficiaire désigné, avec 152 500 € d'abattement chacun ; celui d'un livret retombe dans la succession",
+     "Un livret ne peut pas être transmis",
+     "L'assurance vie échappe à tout impôt en cas de décès",
+     "Le livret est bloqué au décès pendant cinq ans"
+    ]
+   }
+  ],
+  "corr": "\n <table><thead><tr><th>Sur douze mois</th><th>Super livret</th><th>Fonds en euros</th></tr></thead><tbody>\n <tr><td>Taux affiché</td><td>4 % brut, 3 mois puis 0,8 %</td><td>2,5 % net</td></tr>\n <tr><td>Fiscalité</td><td>PFU 31,4 %</td><td>Aucune tant qu'il n'y a pas de rachat</td></tr>\n <tr><td>Taux net de la promotion</td><td class=\"n\">2,74 %</td><td class=\"n\">2,5 %</td></tr>\n <tr><td>Taux net après la promotion</td><td class=\"n\">0,55 %</td><td class=\"n\">2,5 %</td></tr>\n <tr class=\"tot\"><td>Moyenne annuelle nette, ordre de grandeur</td><td class=\"n\">1,1 %</td><td class=\"n\">2,5 %</td></tr>\n </tbody></table>\n <div class=\"enc\"><span class=\"t\">LA RÈGLE D'OR DE CE MODULE</span><b>TOUJOURS CONVERTIR EN NET, TOUJOURS RAMENER À DOUZE MOIS.</b> Un taux promotionnel brut sur trois mois et un rendement net en continu ne sont pas comparables. Le 4 % devient 2,74 % net, et il ne dure qu'un trimestre.</div>\n <div class=\"enc al\"><span class=\"t\">CE QUI SE JOUE DANS CETTE CONVERSATION</span>Un client convaincu d'avoir fait une bonne affaire se sent floué six mois plus tard, quand il découvre son taux réel. Poser le calcul devant lui, même s'il choisit finalement le super livret, vaut mieux que de le laisser partir sur un chiffre qu'il n'a pas compris.</div>\n <div class=\"enc ci\"><span class=\"t\">CE QUE LE LIVRET NE FERA JAMAIS</span>Au décès, le solde d'un livret entre dans la succession et se partage entre les héritiers, avec des droits dès que l'abattement personnel est dépassé. Le capital d'une assurance vie va au bénéficiaire désigné, hors succession, avec l'abattement du 990 I. À rendement voisin, ce n'est pas le même produit.</div>"
+ }
+];
+const TOTAL = EX.reduce((s,a)=>s+a.champs.reduce((t,c)=>t+c.pts,0),0);
+const etat = EX.map(()=>({valide:false,score:0}));
+
+function eur(n){return n.toLocaleString('fr-FR')}
+
+function rendre(){
+  document.getElementById('ateliers').innerHTML = EX.map((a,i)=>{
+    const pts = a.champs.reduce((t,c)=>t+c.pts,0);
+    return `
+    <h2><span class="num">${i+1} ·</span>${a.titre}</h2>
+    <div class="carte" id="at${i}">
+      <p style="font-size:14.5px;color:var(--gris-moyen);margin-top:0">${a.sub}</p>
+      <div class="situ">${a.situation}</div>
+      <div class="quad">${a.donnees.map(d=>`<div><div class="h">${d[0]}</div>${d[1]}</div>`).join('')}</div>
+      ${a.champs.map(c=>`
+        <div class="champ" id="ch_${c.id}">
+          <span class="lb">${c.lb}</span>
+          ${c.t==='num'
+            ? `<input class="num" id="${c.id}" inputmode="decimal" placeholder="0"> <span>${c.u||''}</span>`
+            : `<select class="ch" id="${c.id}"><option value="">— choisir —</option>${c.options.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`}
+          <span class="pts">${c.pts} pt${c.pts>1?'s':''}</span>
+          <span class="verdict" id="v_${c.id}"></span>
+        </div>`).join('')}
+      <div class="barre">
+        <button class="btn" id="btn${i}">Valider le dossier ${i+1}</button>
+        <span class="pts">Dossier noté sur ${pts} points</span>
+        <span id="fige${i}"></span>
+      </div>
+      <div class="corr" id="corr${i}">
+        <h3>Correction du dossier ${i+1}</h3>
+        ${a.corr}
+      </div>
+    </div>`;
+  }).join('');
+
+  EX.forEach((a,i)=>document.getElementById('btn'+i).addEventListener('click',()=>valider(i)));
+}
+
+function valider(i){
+  if(etat[i].valide) return;
+  const a = EX[i];
+  // contrôle de complétude AVANT toute correction
+  for(const c of a.champs){
+    const el = document.getElementById(c.id);
+    if(el.value.trim()===''){ alert("Répondez à toutes les questions du dossier avant de valider."); el.focus(); return; }
+  }
+  let score = 0;
+  a.champs.forEach(c=>{
+    const el = document.getElementById(c.id);
+    let juste;
+    if(c.t==='num'){
+      const v = parseFloat(el.value.replace(/\s/g,'').replace(/[^\d,.-]/g,'').replace(',','.'));
+      juste = !isNaN(v) && Math.abs(v - c.rep) <= (c.tol||0);
+    } else {
+      juste = parseInt(el.value,10) === c.rep;
+    }
+    if(juste) score += c.pts;
+    el.disabled = true;
+    const bloc = document.getElementById('ch_'+c.id);
+    bloc.classList.add(juste?'just':'faux');
+    const v = document.getElementById('v_'+c.id);
+    v.className = 'verdict ' + (juste?'ok':'ko');
+    if(juste){ v.textContent = '✓ juste'; }
+    else {
+      v.textContent = '✗ attendu : ' + (c.t==='num'
+        ? c.rep.toLocaleString('fr-FR') + ' ' + (c.u||'')
+        : c.options[c.rep]);
+    }
+  });
+  etat[i] = {valide:true, score:score};
+  const b = document.getElementById('btn'+i);
+  b.textContent = 'Dossier validé'; b.disabled = true;
+  document.getElementById('fige'+i).innerHTML = '<span class="fige">Réponses figées</span>';
+  document.getElementById('corr'+i).classList.add('on');
+  document.getElementById('corr'+i).scrollIntoView?.({behavior:'smooth',block:'start'});
+  bilan();
+}
+
+function bilan(){
+  const faits = etat.filter(e=>e.valide).length;
+  if(faits < EX.length){
+    document.getElementById('final').innerHTML =
+      `<div class="carte"><div class="enc"><span class="t">AVANCEMENT</span>${faits} dossier${faits>1?'s':''} sur ${EX.length} validé${faits>1?'s':''}.</div></div>`;
+    return;
+  }
+  const s = etat.reduce((t,e)=>t+e.score,0);
+  const pct = Math.round(s/TOTAL*100);
+  let mot;
+  if(pct>=90) mot = "La mécanique est acquise : formule, choix du régime, exonérations. Vous pouvez passer au QCM du module.";
+  else if(pct>=70) mot = "L'essentiel est en place. Relisez la correction du dossier où vous avez hésité, puis passez au QCM.";
+  else if(pct>=50) mot = "La formule est comprise mais les cas particuliers résistent. Reprenez la fiche mémo, refaites l'exercice, puis passez au QCM.";
+  else mot = "Reprenez la fiche mémo et le simulateur avant de refaire l'exercice : c'est l'ordre du calcul qui doit devenir automatique, pas les taux.";
+  document.getElementById('final').innerHTML = `
+   <h2><span class="num">4 ·</span>Votre bilan</h2>
+   <div class="score"><span class="gros">${s} / ${TOTAL}</span><span class="lib">${pct} % — ${EX.length} dossiers traités</span></div>
+   <div class="carte">
+    <table><thead><tr><th>Dossier</th><th>Points</th></tr></thead><tbody>
+    ${EX.map((a,i)=>`<tr><td>${a.titre}</td><td class="n">${etat[i].score} / ${a.champs.reduce((t,c)=>t+c.pts,0)}</td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td class="n">${s} / ${TOTAL}</td></tr>
+    </tbody></table>
+    <div class="enc"><span class="t">CE QUE VOUS EN FAITES</span>${mot}</div>
+    <div class="enc ci"><span class="t">LES TROIS RÉFLEXES DU MODULE</span>① Un rachat n'est pas un revenu : on ne taxe que la quote-part de gains, jamais le retrait entier. ② Le choix PFU / barème se décide sur la TMI <b>ET</b> sur l'ensemble des revenus financiers du foyer, jamais sur un contrat isolé. ③ Une exonération porte sur l'impôt sur le revenu, pas sur les prélèvements sociaux, et elle se perd après le 31 décembre de l'année qui suit l'événement.</div>
+   </div>`;
+  document.getElementById('final').scrollIntoView?.({behavior:'smooth',block:'start'});
+}
+
+document.getElementById('rejouer').addEventListener('click',()=>{ location.reload(); });
+rendre();
+
+</script>
+</body></html>
